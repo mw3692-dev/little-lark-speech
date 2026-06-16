@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Lark Speech — Pediatric Speech Therapy in Dallas, TX</title>
+<link rel="icon" type="image/svg+xml" href="little_lark_icon.svg">
+<style>
+  :root{
+    --ink:#15233f; --teal:#0e9aa7; --teal-d:#0b7a85; --coral:#ff5d5d;
+    --amber:#ffb83d; --cream:#fff7ef; --mist:#eef6f7; --white:#ffffff;
+    --grey:#5a6b7b; --radius:22px; --shadow:0 18px 50px rgba(21,35,63,.12);
+    --max:1140px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Poppins','Segoe UI',sans-serif;line-height:1.1;letter-spacing:-.02em}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .badge{display:inline-block;background:var(--mist);color:var(--teal-d);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:999px}
+  .btn{display:inline-block;font-weight:600;padding:15px 30px;border-radius:999px;transition:.25s;cursor:pointer;border:none;font-size:1rem}
+  .btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 26px rgba(255,93,93,.4)}
+  .btn-coral:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(255,93,93,.5)}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+  section{padding:90px 0}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #eef1f5}
+  nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;color:var(--ink)}
+  .logo .mark{width:46px;height:46px;display:inline-grid;place-items:center;flex-shrink:0}
+  .navlinks{display:flex;gap:30px;align-items:center;font-weight:500}
+  .navlinks a:hover{color:var(--teal-d)}
+  .nav-cta{padding:11px 22px;font-size:.95rem}
+  .burger{display:none;font-size:1.6rem;background:none;border:none;cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;background:linear-gradient(160deg,#eafcfd 0%,#fff7ef 100%);overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding-top:70px;padding-bottom:80px}
+  .hero h1{font-size:3.5rem;font-weight:800;margin:18px 0 20px}
+  .hero h1 .hl{color:var(--teal-d);position:relative}
+  .hero h1 .hl:after{content:"";position:absolute;left:0;bottom:6px;width:100%;height:14px;background:var(--amber);opacity:.45;z-index:-1;border-radius:4px}
+  .hero p.lead{font-size:1.18rem;color:var(--grey);max-width:90%}
+  .hero-cta{display:flex;gap:16px;margin-top:32px;flex-wrap:wrap}
+  .hero-trust{margin-top:30px;display:flex;gap:26px;flex-wrap:wrap;font-size:.92rem;color:var(--grey)}
+  .hero-trust b{color:var(--ink)}
+  .blob{position:relative}
+  .blob .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .blob .photo{height:330px;background:linear-gradient(135deg,#0e9aa7,#7bd0d6);display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+  .blob .photo span{font-size:.85rem;opacity:.9;border:2px dashed rgba(255,255,255,.6);padding:14px 18px;border-radius:14px}
+  .floaty{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px 18px;font-weight:600;display:flex;align-items:center;gap:10px;font-size:.95rem}
+  .floaty .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem}
+  .f1{top:-22px;right:18px}
+  .f1 .dot{background:#ffe9c2}
+  .f2{bottom:-22px;left:-20px}
+  .f2 .dot{background:#ffd9d9}
+
+  /* MARQUEE / stats */
+  .stats{background:var(--ink);color:#fff;padding:46px 0}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .stats .n{font-size:2.4rem;font-weight:800;color:var(--amber)}
+  .stats .l{font-size:.92rem;opacity:.85}
+
+  /* SECTION HEAD */
+  .shead{text-align:center;max-width:680px;margin:0 auto 56px}
+  .shead h2{font-size:2.5rem;font-weight:800;margin:14px 0 14px}
+  .shead p{color:var(--grey);font-size:1.08rem}
+
+  /* SERVICES */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .scard{background:#fff;border:1px solid #eef1f5;border-radius:var(--radius);padding:34px 28px;transition:.25s}
+  .scard:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+  .scard .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:18px}
+  .scard h3{font-size:1.25rem;margin-bottom:10px}
+  .scard p{color:var(--grey);font-size:.97rem}
+  .i1{background:#e5f7f8}.i2{background:#fff0d9}.i3{background:#ffe4e4}.i4{background:#e9e6ff}.i5{background:#e3f5e8}.i6{background:#fde7f3}
+
+  /* ABOUT */
+  .about{background:var(--mist)}
+  .about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}
+  .about .imgwrap{background:linear-gradient(135deg,var(--amber),var(--coral));border-radius:var(--radius);height:420px;display:grid;place-items:center;color:#fff;box-shadow:var(--shadow)}
+  .about .imgwrap span{border:2px dashed rgba(255,255,255,.65);padding:16px 20px;border-radius:14px;font-size:.9rem;text-align:center}
+  .about h2{font-size:2.4rem;font-weight:800;margin:14px 0 18px}
+  .about p{color:var(--grey);margin-bottom:16px}
+  .creds{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .cred{background:#fff;border-radius:12px;padding:10px 16px;font-weight:600;font-size:.9rem;box-shadow:0 6px 18px rgba(21,35,63,.06)}
+
+  /* PROCESS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+  .step{background:#fff;border-radius:var(--radius);padding:32px 24px;border:1px solid #eef1f5;position:relative}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:24px;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem;box-shadow:0 8px 18px rgba(14,154,167,.4)}
+  .step h3{margin:14px 0 8px;font-size:1.12rem}
+  .step p{color:var(--grey);font-size:.92rem}
+
+  /* INSURANCE */
+  .ins{background:linear-gradient(160deg,#fff7ef,#eafcfd)}
+  .ins-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .pill-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .pill{background:#fff;border-radius:999px;padding:11px 20px;font-weight:600;font-size:.92rem;box-shadow:0 6px 16px rgba(21,35,63,.06)}
+  .ins-note{background:#fff;border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+  .ins-note h3{margin-bottom:10px}
+  .ins-note ul{list-style:none;margin-top:14px}
+  .ins-note li{padding:9px 0 9px 30px;position:relative;color:var(--grey)}
+  .ins-note li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+
+  /* TESTIMONIALS */
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .tcard{background:#fff;border-radius:var(--radius);padding:30px;border:1px solid #eef1f5}
+  .stars{color:var(--amber);font-size:1.1rem;margin-bottom:12px}
+  .tcard p{color:var(--grey);font-style:italic;margin-bottom:18px}
+  .tcard .who{font-weight:700;font-size:.95rem}
+  .tcard .who small{display:block;color:var(--grey);font-weight:400}
+
+  /* CTA */
+  .cta{background:var(--ink);color:#fff;text-align:center;border-radius:32px;margin:0 24px;padding:70px 24px}
+  .cta h2{font-size:2.5rem;font-weight:800;margin-bottom:14px}
+  .cta p{opacity:.85;max-width:560px;margin:0 auto 28px;font-size:1.08rem}
+
+  /* CONTACT */
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+  .cinfo .row{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+  .cinfo .ic{width:48px;height:48px;border-radius:14px;background:var(--mist);display:grid;place-items:center;font-size:1.3rem;flex-shrink:0}
+  .cinfo .row b{display:block;margin-bottom:2px}
+  .cinfo .row span{color:var(--grey)}
+  form{background:#fff;border:1px solid #eef1f5;border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
+  form label{font-weight:600;font-size:.9rem;display:block;margin:14px 0 6px}
+  form input,form select,form textarea{width:100%;padding:13px 16px;border:1.5px solid #e4e9ef;border-radius:12px;font-family:inherit;font-size:.98rem}
+  form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--teal)}
+  form .btn{width:100%;margin-top:22px}
+
+  /* FOOTER */
+  footer{background:#0d1729;color:#cfd8e6;padding:54px 0 28px}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:30px}
+  footer .logo{color:#fff;margin-bottom:14px}
+  footer p{font-size:.92rem;opacity:.8}
+  footer h4{color:#fff;margin-bottom:14px;font-size:1rem}
+  footer a{display:block;padding:5px 0;opacity:.8;font-size:.92rem}
+  footer a:hover{opacity:1;color:var(--amber)}
+  .fbottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;text-align:center;font-size:.82rem;opacity:.6}
+
+  /* INTAKE FORM */
+  .intake{background:linear-gradient(160deg,#eafcfd,#fff7ef)}
+  .intake-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;max-width:860px;margin:0 auto}
+  .intake-top{background:var(--ink);color:#fff;padding:26px 34px}
+  .intake-top h3{font-size:1.45rem;margin-bottom:4px}
+  .intake-top p{opacity:.8;font-size:.92rem}
+  .progress{display:flex;margin-top:22px;gap:0}
+  .pstep{flex:1;text-align:center;position:relative;font-size:.82rem;opacity:.55;font-weight:600}
+  .pstep.active{opacity:1}
+  .pstep .num{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;margin:0 auto 6px;font-weight:800;transition:.25s}
+  .pstep.active .num{background:var(--amber);color:var(--ink)}
+  .pstep.done .num{background:var(--teal)}
+  .pstep:not(:last-child):after{content:"";position:absolute;top:15px;left:50%;width:100%;height:2px;background:rgba(255,255,255,.18)}
+  .intake-body{padding:34px}
+  .fstep{display:none}
+  .fstep.active{display:block;animation:fade .3s}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .fstep h4{font-size:1.15rem;margin-bottom:4px;color:var(--ink)}
+  .fstep .sub{color:var(--grey);font-size:.9rem;margin-bottom:18px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .frow.three{grid-template-columns:2fr 1fr 1fr}
+  .field{margin-bottom:4px}
+  .field.full{grid-column:1/-1}
+  .field label{font-weight:600;font-size:.85rem;display:block;margin:12px 0 6px}
+  .field label .req{color:var(--coral)}
+  .field input,.field select{width:100%;padding:12px 14px;border:1.5px solid #e4e9ef;border-radius:11px;font-family:inherit;font-size:.96rem;background:#fff}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,154,167,.12)}
+  .field .hint{font-size:.76rem;color:var(--grey);margin-top:4px}
+  .secure-note{display:flex;gap:10px;align-items:flex-start;background:var(--mist);border-radius:12px;padding:13px 16px;font-size:.82rem;color:var(--grey);margin:18px 0 4px}
+  .secure-note b{color:var(--ink)}
+  .fnav{display:flex;justify-content:space-between;gap:14px;margin-top:26px}
+  .fnav .btn{flex:0 0 auto}
+  .btn-teal{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(14,154,167,.35)}
+  .btn-teal:hover{transform:translateY(-3px)}
+  .intake-success{display:none;text-align:center;padding:20px}
+  .intake-success .check{width:72px;height:72px;border-radius:50%;background:var(--teal);color:#fff;font-size:2.2rem;display:grid;place-items:center;margin:0 auto 18px}
+  .payload-box{background:#0d1729;color:#7be8c0;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;text-align:left;border-radius:12px;padding:18px;margin-top:18px;overflow:auto;max-height:280px;white-space:pre-wrap}
+  .consent{border:1.5px solid #e4e9ef;border-radius:14px;padding:16px 18px;margin-bottom:14px;transition:.2s}
+  .consent.agreed{border-color:var(--teal);background:#f3fbfc}
+  .consent .ctitle{font-weight:700;color:var(--ink);font-size:1rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .consent .creq{color:var(--coral);font-size:.74rem;font-weight:700;border:1px solid var(--coral);border-radius:999px;padding:1px 8px}
+  .consent .copt{color:var(--grey);font-size:.74rem;font-weight:700;border:1px solid #ccc;border-radius:999px;padding:1px 8px}
+  .consent .cbody{max-height:118px;overflow:auto;font-size:.82rem;color:var(--grey);line-height:1.55;margin:10px 0;padding:10px 12px;background:var(--mist);border-radius:10px}
+  .ack{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:.88rem;color:var(--ink);font-weight:600}
+  .ack input{width:20px;height:20px;margin-top:1px;accent-color:var(--teal);flex-shrink:0;cursor:pointer}
+  .stamp{display:block;font-size:.76rem;color:var(--teal-d);font-weight:600;margin-top:6px;margin-left:30px;min-height:1em}
+  .pay-box{border:1.5px solid #e4e9ef;border-radius:14px;padding:20px;margin-top:8px}
+  .pay-brand{font-weight:800;color:#6a4cff}
+  .pay-btn{display:inline-block;background:#6a4cff;color:#fff;font-weight:600;padding:12px 22px;border-radius:999px;margin-top:6px}
+  .pay-btn:hover{background:#583dd6}
+  .review-group{font-weight:700;color:var(--teal-d);margin:18px 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+  .review-list{list-style:none}
+  .review-list li{padding:8px 0;border-bottom:1px solid #eef1f5;font-size:.88rem;display:flex;justify-content:space-between;gap:16px}
+  .review-list li b{color:var(--grey);font-weight:600}
+  .review-list li span{color:var(--ink);text-align:right;font-weight:600}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .hero .wrap,.about .wrap,.ins-grid,.cgrid{grid-template-columns:1fr}
+    .grid3,.tgrid,.steps,.stats .wrap{grid-template-columns:1fr 1fr}
+    .navlinks{display:none}
+    .burger{display:block}
+    .hero h1{font-size:2.5rem}
+    .blob{order:-1}
+    .frow,.frow.three{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .grid3,.tgrid,.steps,.stats .wrap{grid-template-columns:1fr}
+    .hero h1{font-size:2.1rem}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#home" class="logo"><span class="mark"><svg viewBox="0 0 240 240" width="100%" height="100%" aria-hidden="true"><circle cx="116" cy="120" r="92" fill="#0e9aa7"/><path d="M76 186 L52 218 L104 194 Z" fill="#0e9aa7"/><path d="M82 114 L40 78 L92 142 Z" fill="#fff"/><ellipse cx="122" cy="122" rx="52" ry="41" fill="#fff"/><path d="M135 88 L125 60 L149 80 Z" fill="#fff"/><path d="M102 122 Q135 106 166 130 Q135 146 102 122 Z" fill="#bfe9ee"/><circle cx="145" cy="110" r="6" fill="#15233f"/><circle cx="135" cy="127" r="7.5" fill="#ffd2cf"/><path d="M170 110 L198 120 L170 130 Z" fill="#ffb83d"/><rect x="186" y="44" width="3.6" height="32" rx="1.8" fill="#ffb83d"/><circle cx="181" cy="75" r="7.5" fill="#ffb83d"/></svg></span>Little&nbsp;<span style="color:var(--teal-d)">Lark</span>&nbsp;Speech</a>
+      <div class="navlinks">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#process">How It Works</a>
+        <a href="#insurance">Insurance</a>
+        <a href="#intake">New Patient</a>
+        <a href="#contact">Contact</a>
+        <a href="#intake" class="btn btn-coral nav-cta">New Patient Intake</a>
+      </div>
+      <button class="burger" aria-label="Menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="badge">Pediatric Speech-Language Therapy · Dallas, TX</span>
+      <h1>Helping kids find their <span class="hl">voice</span> — one word at a time.</h1>
+      <p class="lead">Little Lark Speech is a Dallas-area pediatric speech therapy practice led by a certified, licensed speech-language pathologist. Personalized, play-based therapy for articulation, language, fluency, and feeding — in person and online.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-coral">Book a Free Consultation</a>
+        <a href="#services" class="btn btn-ghost">Explore Services</a>
+      </div>
+      <div class="hero-trust">
+        <div>⭐ <b>Licensed &amp; ASHA-certified</b> SLP</div>
+        <div>🏫 <b>School-experienced</b> clinician</div>
+        <div>💻 <b>In-person &amp; teletherapy</b></div>
+      </div>
+    </div>
+    <div class="blob">
+      <div class="card">
+        <div class="photo" style="padding:0;height:330px">
+          <img src="child-speech-therapy.jpg" alt="A child working with a speech-language pathologist during a speech therapy session" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+      </div>
+      <div class="floaty f1"><span class="dot">🎯</span>Individualized goals</div>
+      <div class="floaty f2"><span class="dot">❤️</span>Family-centered care</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div><div class="n">Dallas</div><div class="l">Serving the DFW metro</div></div>
+    <div><div class="n">All Ages 0–18</div><div class="l">Pediatric focus</div></div>
+    <div><div class="n">1:1</div><div class="l">Personalized sessions</div></div>
+    <div><div class="n">2</div><div class="l">In-clinic &amp; virtual options</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="shead">
+      <span class="badge">What We Treat</span>
+      <h2>Therapy built around your child</h2>
+      <p>Evidence-based, play-based speech and language therapy tailored to each child’s strengths, interests, and goals.</p>
+    </div>
+    <div class="grid3">
+      <div class="scard"><div class="ic i1">🗣️</div><h3>Articulation &amp; Speech Sounds</h3><p>Help for kids who struggle to pronounce sounds clearly, so they can be understood with confidence.</p></div>
+      <div class="scard"><div class="ic i2">💡</div><h3>Language Development</h3><p>Building vocabulary, sentence structure, comprehension, and the ability to express ideas and follow directions.</p></div>
+      <div class="scard"><div class="ic i3">🌊</div><h3>Fluency / Stuttering</h3><p>Strategies that ease stuttering and build smooth, confident communication in everyday situations.</p></div>
+      <div class="scard"><div class="ic i4">🧩</div><h3>Social Communication</h3><p>Support for conversation, play skills, and social-pragmatic language, including children on the autism spectrum.</p></div>
+      <div class="scard"><div class="ic i5">🍎</div><h3>Feeding &amp; Swallowing</h3><p>Help for picky eating, oral-motor challenges, and safe, comfortable feeding and swallowing.</p></div>
+      <div class="scard"><div class="ic i6">🔤</div><h3>AAC &amp; Early Intervention</h3><p>Augmentative communication tools and early-intervention support for late talkers and emerging communicators.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="imgwrap">
+      <img src="headshot.jpg" alt="Lea Buchanan, M.S., CCC-SLP, founder of Little Lark Speech" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius);display:block">
+    </div>
+    <div>
+      <span class="badge">Meet Your Therapist</span>
+      <h2>Hi, I’m Lea Buchanan, M.S., CCC-SLP</h2>
+      <p>I’m a certified and Texas-licensed speech-language pathologist based in Dallas. After several years serving children in public schools across the Dallas area, I founded Little Lark Speech to give families a more personal, flexible, one-on-one therapy experience.</p>
+      <p>My approach is warm, play-based, and family-centered. I partner closely with parents and caregivers so progress made in session carries over into everyday life — at home, at school, and everywhere your child communicates.</p>
+      <div class="creds">
+        <div class="cred">✔ ASHA Certificate of Clinical Competence (CCC-SLP)</div>
+        <div class="cred">✔ Licensed by Texas (TDLR)</div>
+        <div class="cred">✔ Master’s in Speech-Language Pathology</div>
+        <div class="cred">✔ School-based experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="shead">
+      <span class="badge">How It Works</span>
+      <h2>Getting started is simple</h2>
+      <p>From your first call to ongoing therapy, here’s what to expect.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Free Consultation</h3><p>We talk through your concerns and goals on a no-cost phone call to see if we’re the right fit.</p></div>
+      <div class="step"><h3>Evaluation</h3><p>A comprehensive assessment pinpoints your child’s strengths and the areas to target.</p></div>
+      <div class="step"><h3>Custom Plan</h3><p>You receive an individualized therapy plan with clear, measurable goals.</p></div>
+      <div class="step"><h3>Therapy &amp; Progress</h3><p>Regular, engaging sessions with home strategies and ongoing progress updates.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSURANCE -->
+<section class="ins" id="insurance">
+  <div class="wrap ins-grid">
+    <div>
+      <span class="badge">Insurance &amp; Fees</span>
+      <h2 style="font-size:2.4rem;font-weight:800;margin:14px 0 14px">Coverage that works for families</h2>
+      <p style="color:var(--grey)">We are credentialed with — or actively enrolling in — major Texas health plans and Medicaid, so therapy stays accessible. Private-pay options are also available with transparent pricing.</p>
+      <div class="pill-row">
+        <span class="pill">Texas Medicaid (STAR / STAR Kids)</span>
+        <span class="pill">Medicare</span>
+        <span class="pill">Blue Cross Blue Shield of TX</span>
+        <span class="pill">Aetna</span>
+        <span class="pill">Cigna</span>
+        <span class="pill">UnitedHealthcare</span>
+        <span class="pill">Tricare</span>
+        <span class="pill">Private Pay</span>
+      </div>
+      <p style="font-size:.85rem;color:var(--grey);margin-top:18px"><em>Placeholder — update this list to reflect the plans you are actually credentialed with. Remove any plan you don’t accept.</em></p>
+    </div>
+    <div class="ins-note">
+      <h3>Not sure about coverage?</h3>
+      <p style="color:var(--grey)">We’ll help you understand your benefits before we begin.</p>
+      <ul>
+        <li>Free benefits check before your first visit</li>
+        <li>Superbills provided for out-of-network reimbursement</li>
+        <li>Clear, upfront private-pay rates</li>
+        <li>Flexible in-person &amp; telehealth scheduling</li>
+      </ul>
+      <a href="#contact" class="btn btn-coral" style="margin-top:22px">Verify My Benefits</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="shead">
+      <span class="badge">Family Stories</span>
+      <h2>Loved by parents &amp; kids</h2>
+      <p>Placeholder testimonials — replace with real reviews once you have client consent.</p>
+    </div>
+    <div class="tgrid">
+      <div class="tcard"><div class="stars">★★★★★</div><p>“Our son went from a handful of words to full sentences in months. Lea Buchanan made every session feel like play.”</p><div class="who">Parent of a 4-year-old<small>Dallas, TX</small></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p>“The home strategies were a game-changer. We finally felt like part of the process, not just spectators.”</p><div class="who">Mom of two<small>Dallas, TX</small></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p>“Teletherapy fit our busy schedule perfectly, and our daughter looks forward to it every week.”</p><div class="who">Parent of a 7-year-old<small>Dallas, TX</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:40px 0">
+  <div class="cta">
+    <h2>Ready to help your child thrive?</h2>
+    <p>Register as a new patient in a few minutes, or reach out with questions first — whatever feels right for your family.</p>
+    <a href="#intake" class="btn btn-coral">Become a New Patient</a>
+  </div>
+</section>
+
+<!-- INTAKE -->
+<section class="intake" id="intake">
+  <div class="wrap">
+    <div class="shead">
+      <span class="badge">New Patient Enrollment</span>
+      <h2>Enroll with Little Lark Speech</h2>
+      <p>A guided, all-in-one sign-up: tell us about your child, review and agree to your care consents, and set up insurance and payment. Fields marked <span style="color:var(--coral)">*</span> are required.</p>
+    </div>
+
+    <div class="intake-card">
+      <div class="intake-top">
+        <h3>New Patient Enrollment</h3>
+        <p>About 5 minutes · Securely registered with Little Lark Speech</p>
+        <div class="progress">
+          <div class="pstep active" data-p="1"><div class="num">1</div>Basic Info</div>
+          <div class="pstep" data-p="2"><div class="num">2</div>Consents</div>
+          <div class="pstep" data-p="3"><div class="num">3</div>Insurance &amp; Payment</div>
+          <div class="pstep" data-p="4"><div class="num">4</div>Review</div>
+        </div>
+      </div>
+
+      <div class="intake-body">
+        <form id="intakeForm" novalidate>
+
+          <!-- STEP 1: BASIC INFORMATION -->
+          <div class="fstep active" data-step="1">
+            <h4>Basic information</h4>
+            <div class="sub">Tell us about the child (patient) and the parent or guardian.</div>
+            <div class="review-group">Child / patient</div>
+            <div class="frow">
+              <div class="field"><label>First Name <span class="req">*</span></label><input name="firstName" required></div>
+              <div class="field"><label>Last Name <span class="req">*</span></label><input name="lastName" required></div>
+            </div>
+            <div class="frow three">
+              <div class="field"><label>Date of Birth <span class="req">*</span></label><input type="date" name="dateOfBirth" required></div>
+              <div class="field"><label>Sex <span class="req">*</span></label>
+                <select name="sex" required><option value="">Select…</option><option>Male</option><option>Female</option></select></div>
+              <div class="field"><label>Middle Initial</label><input name="middleInitial" maxlength="1"></div>
+            </div>
+            <div class="field full"><label>Street Address</label><input name="address" placeholder="123 Main St"></div>
+            <div class="frow three">
+              <div class="field"><label>City</label><input name="city" placeholder="Dallas"></div>
+              <div class="field"><label>State</label><input name="state" maxlength="2" placeholder="TX"></div>
+              <div class="field"><label>ZIP Code</label><input name="zipCode" inputmode="numeric"></div>
+            </div>
+            <div class="review-group">Parent / guardian (responsible party)</div>
+            <div class="frow">
+              <div class="field"><label>First Name <span class="req">*</span></label><input name="g_firstName" required></div>
+              <div class="field"><label>Last Name <span class="req">*</span></label><input name="g_lastName" required></div>
+            </div>
+            <div class="frow three">
+              <div class="field"><label>Relationship</label>
+                <select name="g_type"><option value="Relative">Parent / Guardian</option><option>Self</option><option>Spouse</option><option>Other</option></select></div>
+              <div class="field"><label>Phone <span class="req">*</span></label><input type="tel" name="g_phone" required placeholder="(214) 555-0100"></div>
+              <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="email" required placeholder="parent@email.com"></div>
+            </div>
+            <div class="secure-note">🔒&nbsp;<span><b>No Social Security Number is collected here.</b> If one is ever needed for billing, it is gathered later through our secure patient portal — never on this public form.</span></div>
+            <div class="fnav">
+              <span></span>
+              <button type="button" class="btn btn-teal" data-next="2">Continue to consents →</button>
+            </div>
+          </div>
+
+          <!-- STEP 2: CONSENTS -->
+          <div class="fstep" data-step="2">
+            <h4>Consent agreements</h4>
+            <div class="sub">Please read each agreement and check the box to acknowledge it individually. The date and time of each acknowledgment is recorded for our records.</div>
+
+            <div class="consent" data-key="hipaa" data-title="HIPAA Notice of Privacy Practices" data-required="1">
+              <div class="ctitle">HIPAA Notice of Privacy Practices <span class="creq">Required</span></div>
+              <div class="cbody">I acknowledge that I have been provided access to Little Lark Speech’s Notice of Privacy Practices, which describes how my child’s protected health information (PHI) may be used and disclosed for treatment, payment, and health care operations, and my rights regarding that information under HIPAA. I understand I may request a copy at any time.</div>
+              <label class="ack"><input type="checkbox" class="cbox"> I have received and reviewed the Notice of Privacy Practices.</label>
+              <span class="stamp"></span>
+            </div>
+
+            <div class="consent" data-key="treatment" data-title="Informed Consent for Speech-Language Therapy" data-required="1">
+              <div class="ctitle">Informed Consent for Speech-Language Therapy <span class="creq">Required</span></div>
+              <div class="cbody">I consent to speech-language pathology evaluation and treatment provided by Little Lark Speech for my child. I understand that therapy outcomes vary, that no specific result is guaranteed, and that I may ask questions or withdraw consent at any time. I confirm I have the legal authority to consent to care for this child.</div>
+              <label class="ack"><input type="checkbox" class="cbox"> I consent to speech-language therapy services.</label>
+              <span class="stamp"></span>
+            </div>
+
+            <div class="consent" data-key="telehealth" data-title="Telehealth Informed Consent" data-required="1">
+              <div class="ctitle">Telehealth Informed Consent <span class="creq">Required</span></div>
+              <div class="cbody">I consent to receiving services via telehealth (live video) where appropriate. I understand the benefits and limitations of telehealth, that sessions are conducted over secure, HIPAA-compliant technology, that I am responsible for a private environment and adequate internet, and that in-person care may be recommended when clinically appropriate.</div>
+              <label class="ack"><input type="checkbox" class="cbox"> I consent to telehealth services.</label>
+              <span class="stamp"></span>
+            </div>
+
+            <div class="consent" data-key="financial" data-title="Financial Responsibility Agreement" data-required="1">
+              <div class="ctitle">Financial Responsibility Agreement <span class="creq">Required</span></div>
+              <div class="cbody">I understand I am financially responsible for all charges for services rendered, including copays, coinsurance, deductibles, and any balances not covered by insurance. I authorize a payment method to be kept on file (processed and stored securely by IvyPay) and charged for amounts I owe after insurance adjudication or for self-pay services.</div>
+              <label class="ack"><input type="checkbox" class="cbox"> I accept financial responsibility for services.</label>
+              <span class="stamp"></span>
+            </div>
+
+            <div class="consent" data-key="assignment" data-title="Assignment of Benefits & Authorization to Bill Insurance" data-required="1">
+              <div class="ctitle">Assignment of Benefits &amp; Authorization to Bill Insurance <span class="creq">Required</span></div>
+              <div class="cbody">I authorize Little Lark Speech to submit claims to my insurance plan on my behalf and to release information required to process those claims. I assign and direct payment of insurance benefits directly to Little Lark Speech for services rendered.</div>
+              <label class="ack"><input type="checkbox" class="cbox"> I authorize insurance billing and assign benefits.</label>
+              <span class="stamp"></span>
+            </div>
+
+            <div class="consent" data-key="cancellation" data-title="Cancellation & No-Show Policy" data-required="1">
+              <div class="ctitle">Cancellation &amp; No-Show Policy <span class="creq">Required</span></div>
+              <div class="cbody">I understand that appointments cancelled with less than 24 hours’ notice, or missed without notice, may be subject to a cancellation or no-show fee that is not reimbursable by insurance, and that this fee may be charged to my card on file via IvyPay.</div>
+              <label class="ack"><input type="checkbox" class="cbox"> I understand and accept the cancellation policy.</label>
+              <span class="stamp"></span>
+            </div>
+
+            <div class="consent" data-key="communication" data-title="Authorization to Communicate" data-required="0">
+              <div class="ctitle">Authorization to Communicate <span class="copt">Optional</span></div>
+              <div class="cbody">I authorize Little Lark Speech to contact me by phone, text, and email regarding appointments, care coordination, and billing, and to leave messages at the contact information I provided.</div>
+              <label class="ack"><input type="checkbox" class="cbox"> I authorize appointment and billing communications.</label>
+              <span class="stamp"></span>
+            </div>
+
+            <div class="fnav">
+              <button type="button" class="btn btn-ghost" data-back="1">← Back</button>
+              <button type="button" class="btn btn-teal" data-next="3">Continue to insurance &amp; payment →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: INSURANCE & PAYMENT -->
+          <div class="fstep" data-step="3">
+            <h4>Insurance &amp; payment</h4>
+            <div class="sub">Add insurance (optional) and authorize a secure payment method. We verify benefits before your first visit.</div>
+            <div class="review-group">Insurance</div>
+            <div class="field full"><label>Insurance Company</label>
+              <select name="insuranceCompany">
+                <option value="">Self-pay / None</option>
+                <option>Texas Medicaid (STAR)</option>
+                <option>Texas Medicaid (STAR Kids)</option>
+                <option>Medicare</option>
+                <option>Blue Cross Blue Shield of Texas</option>
+                <option>Aetna</option>
+                <option>Cigna</option>
+                <option>UnitedHealthcare</option>
+                <option>Tricare</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="frow">
+              <div class="field"><label>Member / Insurance ID</label><input name="insuranceId"></div>
+              <div class="field"><label>Group ID</label><input name="groupId"></div>
+            </div>
+
+            <div class="review-group">Payment — secured by IvyPay</div>
+            <div class="pay-box">
+              <p style="font-size:.9rem;color:var(--grey);margin-bottom:6px">Little Lark Speech uses <span class="pay-brand">IvyPay</span> to securely store your card on file. Your card details are entered and stored directly with IvyPay — <b>they are never collected or stored by Little Lark Speech or on this website.</b> After you submit, you’ll receive a secure IvyPay link by text/email to add your card (credit, debit, HSA, or FSA).</p>
+              <label class="ack" style="margin-top:10px" data-key="ivypay" data-title="Card-on-File Authorization via IvyPay" data-required="1">
+                <input type="checkbox" class="cbox" id="ivyAuth"> <span><b>I authorize Little Lark Speech to keep a card on file via IvyPay</b> and to charge it for copays, balances after insurance, self-pay services, and any applicable cancellation/no-show fees. <span class="req">*</span></span>
+              </label>
+              <span class="stamp" id="ivyStamp"></span>
+              <div style="margin-top:12px"><a href="https://ivypay.com" target="_blank" rel="noopener" class="pay-btn">Learn about IvyPay ↗</a></div>
+            </div>
+
+            <div class="fnav">
+              <button type="button" class="btn btn-ghost" data-back="2">← Back</button>
+              <button type="button" class="btn btn-teal" data-next="4">Review &amp; finish →</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: REVIEW -->
+          <div class="fstep" data-step="4">
+            <h4>Review &amp; submit</h4>
+            <div class="sub">Please confirm everything looks right, then submit your enrollment.</div>
+            <div id="reviewArea"></div>
+            <div class="secure-note">✅&nbsp;<span>By submitting, you confirm the information is accurate. Submitting registers the patient and records your consents with timestamps; it does not create a provider relationship until your evaluation is scheduled.</span></div>
+            <div class="fnav">
+              <button type="button" class="btn btn-ghost" data-back="3">← Back</button>
+              <button type="submit" class="btn btn-coral">Submit Enrollment</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- SUCCESS -->
+        <div class="intake-success" id="intakeSuccess">
+          <div class="check">✓</div>
+          <h4 style="font-size:1.4rem">Thank you! Your enrollment is ready.</h4>
+          <p style="color:var(--grey);max-width:560px;margin:10px auto 0">In the live site this is delivered securely to your EMR and your IvyPay card-setup link is sent. Below is the exact payload that would be POSTed to the Sherpa Care <code>addPatient</code> API, with consents and timestamps captured for audit — shown here for the design mockup only.</p>
+          <div class="payload-box" id="payloadBox"></div>
+          <button type="button" class="btn btn-teal" style="margin-top:18px" onclick="resetIntake()">Start Another Enrollment</button>
+        </div>
+      </div>
+    </div>
+
+    <p style="text-align:center;color:var(--grey);font-size:.82rem;max-width:740px;margin:24px auto 0">
+      <em>Developer note: this is a front-end design mockup. In production, (1) the Sherpa Care Bearer (JWT) token is held server-side and the form POSTs to your backend, which forwards to <code>/patient/sherpaLink/addPatient</code>; (2) consent acknowledgments and timestamps are persisted to a tamper-evident audit log; and (3) payment uses IvyPay’s secure hosted flow — no card numbers ever touch this site.</em>
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="shead">
+      <span class="badge">Get In Touch</span>
+      <h2>Prefer to just talk first?</h2>
+      <p>Not ready to register? Send a quick message or call — we typically respond within one business day.</p>
+    </div>
+    <div class="cgrid">
+      <div class="cinfo">
+        <div class="row"><div class="ic">✉️</div><div><b>Email</b><span><a href="mailto:Leabuchananslp@gmail.com" style="color:var(--teal-d)">Leabuchananslp@gmail.com</a></span></div></div>
+        <div class="row"><div class="ic">📍</div><div><b>Location</b><span>Dallas, Texas<br>In-person &amp; telehealth across the DFW area</span></div></div>
+        <div class="row"><div class="ic">🕘</div><div><b>Hours</b><span>By appointment<br>Evening &amp; virtual slots available</span></div></div>
+      </div>
+      <form onsubmit="event.preventDefault();alert('This is a design mockup — connect this form to email or your EMR before going live.');">
+        <label>Parent / Guardian Name</label>
+        <input type="text" placeholder="Your name" required>
+        <label>Email</label>
+        <input type="email" placeholder="you@email.com" required>
+        <label>Phone</label>
+        <input type="tel" placeholder="(214) 555-0100">
+        <label>What can we help with?</label>
+        <select>
+          <option>Articulation / speech sounds</option>
+          <option>Language development</option>
+          <option>Fluency / stuttering</option>
+          <option>Social communication</option>
+          <option>Feeding / swallowing</option>
+          <option>Not sure — need guidance</option>
+        </select>
+        <label>Message</label>
+        <textarea rows="4" placeholder="Tell us a little about your child and your goals..."></textarea>
+        <button type="submit" class="btn btn-coral">Request My Free Consultation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="logo"><span class="mark"><svg viewBox="0 0 240 240" width="100%" height="100%" aria-hidden="true"><circle cx="116" cy="120" r="92" fill="#0e9aa7"/><path d="M76 186 L52 218 L104 194 Z" fill="#0e9aa7"/><path d="M82 114 L40 78 L92 142 Z" fill="#fff"/><ellipse cx="122" cy="122" rx="52" ry="41" fill="#fff"/><path d="M135 88 L125 60 L149 80 Z" fill="#fff"/><path d="M102 122 Q135 106 166 130 Q135 146 102 122 Z" fill="#bfe9ee"/><circle cx="145" cy="110" r="6" fill="#15233f"/><circle cx="135" cy="127" r="7.5" fill="#ffd2cf"/><path d="M170 110 L198 120 L170 130 Z" fill="#ffb83d"/><rect x="186" y="44" width="3.6" height="32" rx="1.8" fill="#ffb83d"/><circle cx="181" cy="75" r="7.5" fill="#ffb83d"/></svg></span>Little Lark Speech</div>
+        <p>Pediatric speech-language therapy for Dallas and the DFW area. Helping children communicate with confidence — in person and online.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#process">How It Works</a>
+        <a href="#insurance">Insurance &amp; Fees</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:Leabuchananslp@gmail.com">Leabuchananslp@gmail.com</a>
+        <a href="#intake">New Patient Intake</a>
+        <a href="#">Dallas, TX</a>
+      </div>
+    </div>
+    <div class="fbottom">
+      © <span id="yr"></span> Little Lark Speech — a service of Lea Buchanan PLLC. All rights reserved. · Lea Buchanan, M.S., CCC-SLP · Licensed by the Texas Department of Licensing &amp; Regulation.
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---- New Patient Enrollment wizard ---- */
+  (function(){
+    var form = document.getElementById('intakeForm');
+    if(!form) return;
+    var acks = {}; // key -> {title, required, agreed, at}
+
+    function fmt(d){ return d.toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}); }
+    function val(k){ var el=form.querySelector('[name="'+k+'"]'); return el ? el.value.trim() : ''; }
+    function esc(s){ return (s||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+
+    // Wire consent + payment acknowledgments, capturing timestamp on each
+    form.querySelectorAll('[data-key]').forEach(function(box){
+      var key = box.dataset.key, title = box.dataset.title, req = box.dataset.required === '1';
+      acks[key] = { title: title, required: req, agreed: false, at: null };
+      var cb = box.querySelector('.cbox');
+      var stamp = box.classList.contains('consent') ? box.querySelector('.stamp') : document.getElementById('ivyStamp');
+      cb.addEventListener('change', function(){
+        if(cb.checked){
+          var now = new Date();
+          acks[key].agreed = true; acks[key].at = now.toISOString();
+          if(stamp) stamp.textContent = '✓ Acknowledged ' + fmt(now);
+          if(box.classList.contains('consent')) { box.classList.add('agreed'); box.style.borderColor=''; }
+          var pb=document.querySelector('.pay-box'); if(pb && key==='ivypay') pb.style.borderColor='';
+        } else {
+          acks[key].agreed = false; acks[key].at = null;
+          if(stamp) stamp.textContent = '';
+          if(box.classList.contains('consent')) box.classList.remove('agreed');
+        }
+      });
+    });
+
+    function showStep(n){
+      form.querySelectorAll('.fstep').forEach(function(s){ s.classList.toggle('active', s.dataset.step == n); });
+      document.querySelectorAll('.pstep').forEach(function(s){ var p=+s.dataset.p; s.classList.toggle('active', p==n); s.classList.toggle('done', p<n); });
+      if(+n === 4) renderReview();
+      document.getElementById('intake').scrollIntoView({behavior:'smooth'});
+    }
+
+    function validateStep(n){
+      n = +n;
+      var ok = true;
+      var step = form.querySelector('.fstep[data-step="'+n+'"]');
+      step.querySelectorAll('[required]').forEach(function(el){
+        if(!el.value){ el.style.borderColor='var(--coral)'; ok=false; } else { el.style.borderColor='#e4e9ef'; }
+      });
+      if(n === 2){
+        form.querySelectorAll('.consent[data-required="1"]').forEach(function(c){
+          if(!c.querySelector('.cbox').checked){ c.style.borderColor='var(--coral)'; ok=false; }
+        });
+        if(!ok) alert('Please read and check each required consent to continue.');
+        return ok;
+      }
+      if(n === 3){
+        var ivy = document.getElementById('ivyAuth');
+        if(!ivy.checked){ var pb=document.querySelector('.pay-box'); if(pb) pb.style.borderColor='var(--coral)'; ok=false; alert('Please authorize a card on file via IvyPay to continue.'); return ok; }
+      }
+      if(!ok) alert('Please complete the required (*) fields before continuing.');
+      return ok;
+    }
+
+    function renderReview(){
+      function row(l,v){ return '<li><b>'+l+'</b><span>'+(esc(v)||'—')+'</span></li>'; }
+      var h='';
+      h+='<div class="review-group">Child / patient</div><ul class="review-list">';
+      h+=row('Name',(val('firstName')+' '+(val('middleInitial')?val('middleInitial')+'. ':'')+val('lastName')).trim());
+      h+=row('Date of birth',val('dateOfBirth'));
+      h+=row('Sex',val('sex'));
+      h+=row('Address',[val('address'),val('city'),val('state'),val('zipCode')].filter(Boolean).join(', '));
+      h+='</ul><div class="review-group">Parent / guardian</div><ul class="review-list">';
+      h+=row('Name',(val('g_firstName')+' '+val('g_lastName')).trim());
+      h+=row('Relationship',val('g_type'));
+      h+=row('Phone',val('g_phone'));
+      h+=row('Email',val('email'));
+      h+='</ul><div class="review-group">Insurance &amp; payment</div><ul class="review-list">';
+      h+=row('Plan',val('insuranceCompany')||'Self-pay / None');
+      h+=row('Member ID',val('insuranceId'));
+      h+=row('Group ID',val('groupId'));
+      h+=row('Payment',(acks['ivypay']&&acks['ivypay'].agreed)?'Card on file authorized via IvyPay':'Not authorized');
+      h+='</ul><div class="review-group">Consents acknowledged</div><ul class="review-list">';
+      Object.keys(acks).forEach(function(k){ var a=acks[k]; if(a.agreed && k!=='ivypay') h+='<li><b>'+esc(a.title)+'</b><span>'+fmt(new Date(a.at))+'</span></li>'; });
+      h+='</ul>';
+      document.getElementById('reviewArea').innerHTML = h;
+    }
+
+    form.querySelectorAll('[data-next]').forEach(function(b){
+      b.addEventListener('click', function(){ if(validateStep(b.closest('.fstep').dataset.step)) showStep(b.dataset.next); });
+    });
+    form.querySelectorAll('[data-back]').forEach(function(b){
+      b.addEventListener('click', function(){ showStep(b.dataset.back); });
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!validateStep(1) || !validateStep(2) || !validateStep(3)) return;
+
+      var payload = {
+        referral: { healthSystem: "Lea Buchanan PLLC", facility: "Little Lark Speech — Dallas, TX" },
+        demographics: { firstName: val('firstName'), lastName: val('lastName'), dateOfBirth: val('dateOfBirth'), sex: val('sex') }
+      };
+      if(val('middleInitial')) payload.demographics.middleInitial = val('middleInitial');
+
+      var addr = {};
+      ['address','city','state','zipCode','email'].forEach(function(k){ if(val(k)) addr[k]=val(k); });
+      if(val('g_phone')) addr.phone = val('g_phone');
+      if(Object.keys(addr).length) payload.address = addr;
+
+      var ins = {};
+      if(val('insuranceCompany')) ins.insuranceCompany = val('insuranceCompany');
+      if(val('insuranceId')) ins.insuranceId = val('insuranceId');
+      if(val('groupId')) ins.groupId = val('groupId');
+      if(Object.keys(ins).length) payload.insurance = ins;
+
+      var g = { type: val('g_type') || 'Relative' };
+      if(val('g_firstName')) g.firstName = val('g_firstName');
+      if(val('g_lastName')) g.lastName = val('g_lastName');
+      if(val('g_phone')) g.phone = val('g_phone');
+      payload.guarantor = g;
+
+      payload.consents = Object.keys(acks).filter(function(k){ return k!=='ivypay' && acks[k].agreed; })
+        .map(function(k){ return { key:k, title:acks[k].title, acknowledgedAt:acks[k].at }; });
+
+      payload.payment = {
+        processor: "IvyPay",
+        method: "card-on-file",
+        cardOnFileAuthorized: !!(acks['ivypay'] && acks['ivypay'].agreed),
+        authorizedAt: acks['ivypay'] ? acks['ivypay'].at : null,
+        note: "Card entered and stored by IvyPay via secure hosted link; never stored by the practice or this site."
+      };
+
+      document.getElementById('payloadBox').textContent =
+        'POST /patient/sherpaLink/addPatient\nAuthorization: Bearer <token attached server-side>\n\n' +
+        JSON.stringify(payload, null, 2);
+      form.style.display = 'none';
+      document.getElementById('intakeSuccess').style.display = 'block';
+      document.getElementById('intake').scrollIntoView({behavior:'smooth'});
+    });
+  })();
+
+  function resetIntake(){
+    var form = document.getElementById('intakeForm');
+    form.reset();
+    form.style.display = 'block';
+    document.getElementById('intakeSuccess').style.display = 'none';
+    form.querySelectorAll('.consent').forEach(function(c){ c.classList.remove('agreed'); c.style.borderColor=''; });
+    form.querySelectorAll('.stamp').forEach(function(s){ s.textContent=''; });
+    var pb=document.querySelector('.pay-box'); if(pb) pb.style.borderColor='';
+    form.querySelectorAll('.fstep').forEach(function(s){ s.classList.toggle('active', s.dataset.step == '1'); });
+    document.querySelectorAll('.pstep').forEach(function(s){ s.classList.toggle('active', s.dataset.p == '1'); s.classList.remove('done'); });
+  }
+
+  document.querySelector('.burger').addEventListener('click', function(){
+    var n = document.querySelector('.navlinks');
+    n.style.display = (n.style.display === 'flex') ? 'none' : 'flex';
+    n.style.flexDirection = 'column';
+    n.style.position = 'absolute';
+    n.style.top = '74px';
+    n.style.right = '24px';
+    n.style.background = '#fff';
+    n.style.padding = '18px 24px';
+    n.style.borderRadius = '16px';
+    n.style.boxShadow = '0 18px 50px rgba(21,35,63,.12)';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg width="240" height="240" viewBox="0 0 240 240" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Little Lark icon mark</title>
+<desc>Songbird inside a teal speech bubble with musical notes.</desc>
+
+<circle cx="116" cy="120" r="92" fill="#0e9aa7"/>
+<path d="M76 186 L52 218 L104 194 Z" fill="#0e9aa7"/>
+
+<path d="M82 114 L40 78 L92 142 Z" fill="#ffffff"/>
+<ellipse cx="122" cy="122" rx="52" ry="41" fill="#ffffff"/>
+<path d="M135 88 L125 60 L149 80 Z" fill="#ffffff"/>
+<path d="M102 122 Q135 106 166 130 Q135 146 102 122 Z" fill="#bfe9ee"/>
+<circle cx="145" cy="110" r="6" fill="#15233f"/>
+<circle cx="135" cy="127" r="7.5" fill="#ffd2cf"/>
+<path d="M170 110 L198 120 L170 130 Z" fill="#ffb83d"/>
+
+<g fill="#ffb83d">
+<rect x="186" y="44" width="3.6" height="32" rx="1.8"/>
+<circle cx="181" cy="75" r="7.5"/>
+</g>
+</svg>
